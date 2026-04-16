@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Green Pulse Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("https://images.rawpixel.com/image_social_landscape/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcm0yMjJiYXRjaDUta3VsLTM2XzEuanBn.jpg");
+            background-size: cover;
+            color: white;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-repeat: no-repeat;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 40px;
+            background: #208e57;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+            color: rgb(215, 203, 203);
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-center a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-right button {
+            background: rgb(26, 41, 30);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-con {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .left-con {
+            width: 40%;
+            height: 600px;
+            position: relative;
+            background: rgb(85, 87, 81);
+            border-radius: 15px;
+            padding: 30px;
+            /* display: flex; 
+            justify-content: center;
+            align-items: start; */
+        }
+
+        .container h1 {
+            font-size: 36px;
+            margin-top: 40px;
+            margin-bottom: 100px;
+        }
+
+        /* DROPDOWN */
+        select {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            color: rgb(220, 202, 14);
+        }
+
+        .info-box {
+            margin-top: 25px;
+            padding: 5px;
+            border-radius: 10px;
+            background: rgb(120, 118, 118);
+            color: aliceblue;
+        }
+
+        .info-box:hover {
+            background: rgb(226, 223, 223);
+            color: black;
+        }
+
+        .mini-cards {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .mini-box {
+            padding: 15px;
+            border-radius: 8px;
+            background: rgb(120, 118, 118);
+            color: aliceblue;
+        }
+
+        .mini-box:hover {
+            background: rgb(226, 223, 223);
+            color: black;
+        }
+
+        .device-image img {
+            width: 70px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* GRID */
+        .grid {
+            width: 60%;
+            height: 600px;
+            margin-top: 100px;
+            margin: auto;
+            background: rgb(85, 87, 81);
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .grid .head-grid h2 {
+            margin-bottom: 60px;
+        }
+
+        .bin-grid {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .box {
+            display: flex;
+            gap: 100px;
+        }
+
+        /* BIN */
+        .bin {
+            width: 150px;
+            height: 180px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            background: rgb(120, 118, 118);
+            color: aliceblue;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .bin h3 {
+            position: absolute;
+            top: 10px;
+            width: 100%;
+        }
+
+        /* WATER ANIMATION */
+        .wave {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: #2ecc71;
+            transition: height 0.5s;
+        }
+
+        .wave::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            top: -10px;
+            left: -50%;
+            border-radius: 40%;
+            animation: wave 3s linear infinite;
+        }
+
+        @keyframes wave {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(50%);
+            }
+        }
+
+        .percent {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .analytics-section {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .analytics-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .analytics-box {
+            width: 200px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .activity-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .activity-box {
+            margin: 10px auto;
+            max-width: 500px;
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* EXTRA SECTION */
+        .extra {
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .extra-box {
+            width: 200px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            margin-top: 50px;
+        }
+
+        /* MAIN FOOTER GRID */
+        .footer-container {
+            display: flex;
+            justify-content: space-evenly;
+            padding: 40px;
+            gap: 30px;
+            background: rgb(23, 21, 21);
+        }
+
+        /* EACH COLUMN */
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 33%;
+        }
+
+        .footer-section p {
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        /* HEADINGS */
+        .footer-section h2,
+        .footer-section h3 {
+            color: #2ecc71;
+            margin-bottom: 15px;
+        }
+
+        /* LINKS */
+        .footer-section a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 8px;
+        }
+
+        .footer-section a:hover {
+            color: #2ecc71;
+        }
+
+        /* FORM */
+        .footer-section form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-section input,
+        .footer-section textarea {
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .footer-section textarea {
+            height: 70px;
+        }
+
+        /* BUTTON */
+        .footer-section button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .footer-section button:hover {
+            background: #13974a;
+        }
+
+        /* BOTTOM LINE */
+        .footer-bottom {
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgb(23, 21, 21);
+        }
+
+        .footer-bottom p {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <script> const token = localStorage.getItem("token"); if (!token) window.location.href = "login.html"; </script>
+    <div class="navbar"> <!-- LEFT -->
+        <div class="logo-container">
+            <div class="logo_image"> <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyrzB2YYEC_Z0WWrwoEpfD0Wksf97KNxakGg&s"
+                    class="logo"> </div>
+            <div class="brand">Green Pulse</div>
+        </div> <!-- CENTER -->
+        <div class="nav-center"> <a href="index.html">Home</a> <a href="adddevice.html">Add Device</a> <a
+                href="dashboard.html">Dashboard</a> <a href="aboutus.html">About Us</a> <a href="contactus.html">Contact
+                Us</a> </div> <!-- RIGHT -->
+        <div class="nav-right" id="authSection"> <a href="login.html"> <button>Signup</button> </a> <a
+                href="signup.html"> <button>Login</button> </a> </div>
+    </div>
+    <div class="container">
+        <h1>Smart Waste Monitoring 🌍</h1>
+        <div class="main-con">
+            <div class="left-con">
+                <div>
+                    <h2>Select Device</h2> <select id="deviceSelect" onchange="loadData()">
+                        <option value="">Choose The Device </option>
+                        <option value="1">Delhi Campus</option>
+                        <option value="2">Parking Area</option>
+                    </select> <!-- IMAGE -->
+                    <div class="device-image"> <img src="https://cdn-icons-png.flaticon.com/512/2920/2920349.png">
+                    </div> <!-- DEVICE INFO BOX -->
+                    <div class="info-box">
+                        <h3>📍 Location Info</h3>
+                        <p id="deviceName">No device selected</p>
+                    </div> <!-- STATUS CARDS -->
+                    <div class="mini-cards">
+                        <div class="mini-box">
+                            <h4>⚡ Status</h4>
+                            <p id="status">Idle</p>
+                        </div>
+                        <div class="mini-box">
+                            <h4>📊 Fill Avg</h4>
+                            <p id="avg">0%</p>
+                        </div>
+                        <div class="mini-box">
+                            <h4>🚨 Alerts</h4>
+                            <p id="alert">None</p>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- BINS -->
+            <div class="grid">
+                <div class="head-grid">
+                    <h2> DashBoard </h2>
+                </div>
+                <div class="bin-grid">
+                    <div class="box">
+                        <div class="bin">
+                            <h3>Wet</h3>
+                            <div class="wave" id="wet"></div>
+                            <div class="percent" id="wetText">0%</div>
+                        </div>
+                        <div class="bin">
+                            <h3>Dry</h3>
+                            <div class="wave" id="dry"></div>
+                            <div class="percent" id="dryText">0%</div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="bin">
+                            <h3>Metal</h3>
+                            <div class="wave" id="metal"></div>
+                            <div class="percent" id="metalText">0%</div>
+                        </div>
+                        <div class="bin">
+                            <h3>Plastic</h3>
+                            <div class="wave" id="plastic"></div>
+                            <div class="percent" id="plasticText">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="analytics-section">
+            <h2>📊 System Analytics</h2>
+            <div class="analytics-boxes">
+                <div class="analytics-box">
+                    <h3>Total Waste</h3>
+                    <p>120 Kg</p>
+                </div>
+                <div class="analytics-box">
+                    <h3>Recycled</h3>
+                    <p>85 Kg</p>
+                </div>
+                <div class="analytics-box">
+                    <h3>Pending</h3>
+                    <p>35 Kg</p>
+                </div>
+            </div>
+        </div>
+        <div class="activity-section">
+            <h2>📜 Recent Activity</h2>
+            <div class="activity-box"> ✅ Wet Bin Filled 80% - Delhi Campus </div>
+            <div class="activity-box"> ⚠ Dry Bin Full - Parking Area </div>
+            <div class="activity-box"> 🔄 Collection Completed - Sector 12 </div>
+        </div>
+    </div> <!-- EXTRA -->
+    <div class="extra">
+        <div class="extra-box"> 📊 Real-time Monitoring </div>
+        <div class="extra-box"> ⚡ Smart Alerts Enabled </div>
+        <div class="extra-box"> 🌱 Eco Friendly System </div>
+    </div>
+    <footer>
+        <div class="footer-container"> <!-- LEFT: BRAND -->
+            <div class="footer-section" id="footer1">
+                <h2>Green Pulse</h2>
+                <p>Building smarter and cleaner cities with smart waste management solutions.</p>
+            </div> <!-- CENTER: QUICK LINKS -->
+            <div class="footer-section" id="footer3">
+                <h3>Quick Links</h3> <a href="index.html">Home</a> <a href="addDevice.html">Add Device</a> <a
+                    href="#">Dashboard</a> <a href="#">About</a>
+            </div> <!-- RIGHT: CONTACT FORM -->
+            <div class="footer-section" id="footer3">
+                <h3>Contact Us</h3>
+                <form> <input type="text" placeholder="Your Name"> <input type="email" placeholder="Your Email">
+                    <textarea placeholder="Message"></textarea> <button type="submit">Send</button>
+                </form>
+            </div>
+        </div> <!-- BOTTOM BAR -->
+        <div class="footer-bottom">
+            <p>© 2026 Green Pulse | All Rights Reserved</p>
+        </div>
+    </footer>
+    <script> function loadData() {
+            const device = document.getElementById("deviceSelect").value; if (!device) {
+                setLevels(0, 0, 0, 0);
+                return;
+            }
+            // 🔥 Dummy data(later API se replace karna) 
+
+            if (device == "1") {
+                setLevels(70, 40, 20, 90);
+            } else { setLevels(30, 60, 50, 10); }
+        } function setLevels(w, d, m, p) {
+            set("wet", "wetText", w);
+            set("dry", "dryText", d);
+            set("metal", "metalText", m);
+            set("plastic", "plasticText", p);
+        }
+
+        function set(id, textId, val) {
+            document.getElementById(id).style.height = val + "%"; document.getElementById(textId).innerText = val + "%";
+        } 
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Green Pulse</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url("https://images.rawpixel.com/image_social_landscape/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcm0yMjJiYXRjaDUta3VsLTM2XzEuanBn.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        h1,
+        h2,
+        p {
+            font-weight: bold;
+            color: #000;
+        }
+
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 40px;
+            /* 🔥 fixed spacing */
+            background: #208e57;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+            color: rgb(215, 203, 203);
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-center a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-right button {
+            background: rgb(26, 41, 30);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+
+        /* MAIN SECTION */
+        .container {
+            padding-top: 80px;
+            padding-left: 100px;
+            padding-right: 100px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-content {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 44px;
+            margin: 10px 0;
+        }
+
+        .hero-content h2 {
+            margin: 5px 0;
+        }
+
+        .tagline {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .hero-logo {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .big-logo {
+            font-size: 100px;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2ecc71;
+        }
+
+        .gotobutton {
+            margin-top: 70px;
+            margin-bottom: 100px;
+            padding-left: 100px;
+            padding-right: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 100px;
+            background: rgba(212, 210, 210, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+
+        }
+
+        .dashboard-btn {
+            background: #2ecc71;
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 0 10px rgba(46, 204, 113, 0.6);
+
+        }
+
+        /* DROPDOWN SECTION */
+        .dropdown-section {
+            margin-top: 80px;
+            margin-bottom: 80px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #232f28;
+            margin-bottom: 60px;
+            font-size: 32px;
+        }
+
+        .dropdown {
+            margin-bottom: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            text-align: left;
+            font-size: 17px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dropdown-btn::after {
+            content: "▼";
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .dropdown.active .dropdown-btn::after {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            display: none;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            margin-top: 5px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0, 0.1);
+        }
+
+        @media (max-width:768px) {
+            .dropdown-inner {
+                flex-direction: coloumn;
+                align-items: center;
+                text-align: center;
+            }
+
+        }
+
+        .dropdown.active .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-inner {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .dropdown-text {
+            flex: 2;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        .dropdown-image {
+            flex: 1;
+            text-align: center;
+            display: flex;
+        }
+
+        .dropdown-image img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .dropdown-text p {
+            margin-bottom: 12px;
+        }
+
+
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 15px;
+        }
+
+        .add_contact {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contact-container {
+            width: 100%;
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+            /* sirf box center karega */
+            align-items: center;
+            background: rgb(84, 84, 75);
+            padding: 20px 0;
+        }
+
+        .contact-box {
+            width: 300px;
+            height: 300px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+        }
+
+        .contact-box form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            margin-top: 50px;
+        }
+
+        /* MAIN FOOTER GRID */
+        .footer-container {
+            display: flex;
+            justify-content: space-evenly;
+            padding: 40px;
+            gap: 30px;
+            background: rgb(23, 21, 21);
+        }
+
+        /* EACH COLUMN */
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 33%;
+        }
+
+
+        .footer-section p {
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        /* HEADINGS */
+        .footer-section h2,
+        .footer-section h3 {
+            color: #2ecc71;
+            margin-bottom: 15px;
+        }
+
+        /* LINKS */
+        .footer-section a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 8px;
+        }
+
+        .footer-section a:hover {
+            color: #2ecc71;
+        }
+
+        /* FORM */
+        .footer-section form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-section input,
+        .footer-section textarea {
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .footer-section textarea {
+            height: 70px;
+        }
+
+        /* BUTTON */
+        .footer-section button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .footer-section button:hover {
+            background: #13974a;
+        }
+
+        /* BOTTOM LINE */
+        .footer-bottom {
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgb(23, 21, 21);
+        }
+
+        .footer-bottom p {
+            color: white;
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo-container">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyrzB2YYEC_Z0WWrwoEpfD0Wksf97KNxakGg&s"
+                class="logo">
+            <div class="brand">Green Pulse</div>
+        </div>
+
+        <div class="nav-center">
+            <a href="index.html">Home</a>
+            <a href="adddevice.html">Add Device</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+        </div>
+
+        <div class="nav-right">
+            <a href="signup.html"><button>Signup</button></a>
+            <a href="login.html"><button>Login</button></a>
+        </div>
+
+    </div>
+
+    <div class="container">
+
+        <div class="hero">
+            <div class="hero-content">
+                <h1>WASTE SEGREGATION SYSTEM</h1>
+
+                <p class="tagline">
+                    Transforming waste into responsibility — one smart bin at a time
+                </p>
+            </div>
+
+            <div class="hero-logo">
+                <div class="big-logo">GP</div>
+            </div>
+        </div>
+
+        <div class="gotobutton">
+
+            <a href="addDevice.html" class="addDevice-bth">
+                <button>Add Device</button>
+            </a>
+            <a href="dashboard.html" class="dashboard-bth">
+                <button>Go to Dashboard</button>
+            </a>
+
+
+        </div>
+
+        <div class="card">
+            <h2>Why Choose Green Pulse?</h2>
+            <div class="features">
+                <div class="feature-box">✔ Smart Monitoring</div>
+                <div class="feature-box">✔ Real-time Alerts</div>
+                <div class="feature-box">✔ Clean Cities</div>
+                <div class="feature-box">✔ IoT Enabled</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>How It Works</h2>
+            <p>
+                Sensors detect waste type and level. Data is sent to dashboard for monitoring and alerts.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Future Scope</h2>
+            <p>
+                Integration with smart cities, mobile apps, and automated garbage collection systems.
+            </p>
+        </div>
+
+        <div class="dropdown-section">
+            <h2 class="section-title">Project Insights</h2>
+
+            <!-- 1 -->
+            <div class="dropdown">
+                <button class="dropdown-btn">1. What is the Problem in Waste Management Today?</button>
+                <div class="dropdown-content">
+                    <div class="dropdown-inner">
+                        <div class="dropdown-text">
+                            <p>Waste management has become a major challenge in modern cities due to the increasing
+                                population and urbanization. Large amounts of waste are generated daily from households,
+                                streets, and public places.
+
+                                Most of this waste is collected in a mixed form, without proper segregation into wet,
+                                dry, or recyclable categories. This leads to inefficient recycling processes and
+                                increases environmental pollution.
+
+                                Additionally, garbage bins often overflow due to the lack of monitoring systems, causing
+                                unhygienic conditions, bad odors, and health risks for the public. Authorities also lack
+                                real-time data, making waste collection inefficient and delayed.</p>
+                        </div>
+                        <div class="dropdown-image">
+                            <img
+                                src="https://thumbs.dreamstime.com/b/garbage-dump-landfill-vector-urban-landscape-background-symbol-pollution-environment-illustration-90858469.jpg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="dropdown">
+                <button class="dropdown-btn">2. Why is Waste Segregation Important?</button>
+                <div class="dropdown-content">
+                    <div class="dropdown-inner">
+                        <div class="dropdown-text">
+                            <p>Waste segregation is essential for maintaining environmental sustainability and efficient
+                                waste processing. When waste is separated at the source into categories like
+                                biodegradable, recyclable, and hazardous, it becomes easier to process and recycle.
+
+                                Proper segregation reduces landfill waste, minimizes pollution, and helps in conserving
+                                natural resources. It also improves public hygiene and prevents the spread of diseases.
+
+                                Without segregation, valuable recyclable materials are lost, and the overall waste
+                                management system becomes less effective.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="dropdown">
+                <button class="dropdown-btn">3. What is Our Project – Smart Dustbin System?</button>
+                <div class="dropdown-content">
+                    <div class="dropdown-inner">
+                        <div class="dropdown-text">
+                            <p>Our project, the Smart Waste Segregation Dustbin System, is an innovative solution
+                                designed to improve waste management at both household and city levels.
+
+                                This system automatically separates waste into different categories such as wet, dry,
+                                metal, and plastic using smart sensors and mechanisms. It eliminates the need for manual
+                                segregation and ensures proper disposal from the beginning.
+
+                                In addition, the system monitors the fill level of each compartment and sends real-time
+                                data to a connected website or dashboard, enabling better waste management and timely
+                                action.</p>
+                        </div>
+                        <div class="dropdown-image">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920349.png">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="dropdown">
+                <button class="dropdown-btn">4. How Does Our System Work?</button>
+                <div class="dropdown-content">
+                    <div class="dropdown-inner">
+                        <div class="dropdown-text">
+                            <p>The Smart Dustbin system uses advanced sensors and IoT technology to perform its
+                                functions efficiently.
+
+                                When waste is disposed into the bin, the system identifies its type and directs it into
+                                the appropriate compartment. The dustbin is divided into multiple sections to store
+                                different categories of waste.
+
+                                Sensors continuously monitor the fill level of each compartment. Once the bin reaches a
+                                certain capacity (e.g., 80%), the system automatically sends alerts to authorities or
+                                users through a connected platform.
+
+                                This ensures timely waste collection, prevents overflow, and maintains cleanliness in
+                                the surroundings.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="dropdown">
+                <button class="dropdown-btn">5. Benefits of Our Smart Dustbin</button>
+                <div class="dropdown-content">
+                    <div class="dropdown-inner">
+                        <div class="dropdown-text">
+                            <p>The Smart Waste Management System offers several advantages:
+                            <ul>
+                                <li>Promotes automatic waste segregation</li>
+                                <li>Reduces pollution and improves environmental health</li>
+                                <li>Prevents overflow of garbage bins</li>
+                                <li>Provides real-time monitoring and alerts</li>
+                                <li>Saves time and manual effort</li>
+                                <li>Helps authorities manage waste efficiently</li>
+                                <li>Improves cleanliness in cities and public spaces</li>
+
+                                Overall, the system contributes to building smarter, cleaner, and more sustainable
+                                communities.</p>
+                        </div>
+                        <div class="dropdown-image">
+                            <img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAXmcsGKftei8mbjtZS5ZqS5bv0bffm0yqEg&s">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="dropdown">
+                <button class="dropdown-btn">6. Future Scope</button>
+                <div class="dropdown-content">
+                    <div class="dropdown-inner">
+                        <div class="dropdown-text">
+                            <p>The project can be further enhanced by integrating mobile applications for monitoring,
+                                GPS tracking for precise bin location, and automation in garbage collection systems.
+
+                                In the future, this system can be connected with smart city infrastructure to create a
+                                fully automated and intelligent waste management ecosystem.</p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        <div class="footer-container">
+
+            <!-- LEFT: BRAND -->
+            <div class="footer-section" id="footer1">
+                <h2>Green Pulse</h2>
+                <p>Building smarter and cleaner cities with smart waste management solutions.</p>
+            </div>
+
+            <!-- CENTER: QUICK LINKS -->
+            <div class="footer-section" id="footer3">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="addDevice.html">Add Device</a>
+                <a href="#">Dashboard</a>
+                <a href="#">About</a>
+            </div>
+
+            <!-- RIGHT: CONTACT FORM -->
+            <div class="footer-section" id="footer3">
+                <h3>Contact Us</h3>
+
+                <form>
+                    <input type="text" placeholder="Your Name">
+                    <input type="email" placeholder="Your Email">
+                    <textarea placeholder="Message"></textarea>
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM BAR -->
+        <div class="footer-bottom">
+            <p>© 2026 Green Pulse | All Rights Reserved</p>
+        </div>
+
+    </footer>
+
+    <script>
+        const dropdowns = document.querySelectorAll(".dropdown");
+
+        dropdowns.forEach(dropdown => {
+            const btn = dropdown.querySelector(".dropdown-btn");
+
+            btn.addEventListener("click", () => {
+
+                dropdowns.forEach(item => {
+                    if (item !== dropdown) {
+                        item.classList.remove("active");
+                    }
+                });
+
+                dropdown.classList.toggle("active");
+            });
+        });
+    </script>
+
+</body>
+
+</html>

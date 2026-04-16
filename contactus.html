@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Contact Us - Green Pulse</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url("https://images.rawpixel.com/image_social_landscape/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcm0yMjJiYXRjaDUta3VsLTM2XzEuanBn.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 40px;
+            background: #208e57;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+            color: rgb(215, 203, 203);
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-center a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-right button {
+            background: rgb(26, 41, 30);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* CONTAINER */
+        .container {
+            padding-top: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* CONTACT CARD */
+        .contact-box {
+            width: 400px;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            color: #2ecc71;
+            margin-bottom: 20px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        .contact-box button {
+            width: 100%;
+            padding: 10px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .contact-box button:hover {
+            background: #2ecc71;
+
+        }
+
+        /* LOGO IMAGE */
+
+        .logo-container h2 {
+            color: white;
+            font-size: 22px;
+            margin: 0;
+        }
+
+
+
+        footer {
+            background: #111;
+            color: white;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-evenly;
+            padding: 40px;
+            background: #111;
+        }
+
+        .footer-section {
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            color: #2ecc71;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo-container">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyrzB2YYEC_Z0WWrwoEpfD0Wksf97KNxakGg&s"
+                class="logo">
+            <div class="brand">Green Pulse</div>
+        </div>
+
+        <div class="nav-center">
+            <a href="index.html">Home</a>
+            <a href="adddevice.html">Add Device</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+        </div>
+
+        <div class="nav-right">
+            <a href="signup.html"><button>Signup</button></a>
+            <a href="login.html"><button>Login</button></a>
+        </div>
+
+    </div>
+
+
+    <div class="container">
+        <div class="contact-box">
+            <h2>Contact Us</h2>
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <textarea placeholder="Message"></textarea>
+            <button>Send</button>
+        </div>
+    </div>
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-section">
+                <h3>Green Pulse</h3>
+                <p>Smart waste solution</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Links</h3>
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: greenpulse@gmail.com</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Green Pulse
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

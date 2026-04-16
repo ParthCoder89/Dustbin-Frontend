@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Device - Green Pulse</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url("https://images.rawpixel.com/image_social_landscape/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcm0yMjJiYXRjaDUta3VsLTM2XzEuanBn.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        h1,
+        h2,
+        p {
+            font-weight: bold;
+            color: #000;
+        }
+
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 40px;
+            /* 🔥 fixed spacing */
+            background: #208e57;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+            color: rgb(215, 203, 203);
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-center a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-right button {
+            background: rgb(26, 41, 30);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* 
+        .navbar a:hover {
+            text-decoration: underline;
+        } */
+
+        /* MAIN */
+        .container {
+            padding-top: 70px;
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+
+        .container h1 {
+            margin-bottom: 60px;
+        }
+
+        /* HERO TEXT */
+        .title {
+            text-align: center;
+            color: #2ecc71;
+            margin-bottom: 30px;
+        }
+
+        /* CARD */
+        .device-card {
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* INPUT GROUP */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        /* BUTTON */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #2ecc71;
+        }
+
+        /* EXTRA INFO SECTION */
+        .info-section {
+            margin-top: 100px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .info-box {
+            width: 250px;
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-box h3 {
+            color: rgb(187, 0, 0);
+        }
+
+
+        /* PREVIEW */
+        .preview-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .preview-card {
+            margin: auto;
+            width: 300px;
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* FEATURES */
+        .features-section {
+            margin-top: 100px;
+            margin-bottom: 100px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .feature-box {
+            width: 200px;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .feature-box h3 {
+            color: rgb(187, 0, 0);
+        }
+
+        /* STEPS */
+        .steps-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .steps-section h2 {
+            margin-bottom: 60px;
+        }
+
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .step {
+            padding: 15px 20px;
+            border-radius: 20px;
+            background: #2ecc71;
+            color: white;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            margin-top: 50px;
+        }
+
+        /* MAIN FOOTER GRID */
+        .footer-container {
+            display: flex;
+            justify-content: space-evenly;
+            padding: 40px;
+            gap: 30px;
+            background: rgb(23, 21, 21);
+        }
+
+        /* EACH COLUMN */
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 33%;
+        }
+
+
+        .footer-section p {
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        /* HEADINGS */
+        .footer-section h2,
+        .footer-section h3 {
+            color: #2ecc71;
+            margin-bottom: 15px;
+        }
+
+        /* LINKS */
+        .footer-section a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 8px;
+        }
+
+        .footer-section a:hover {
+            color: #2ecc71;
+        }
+
+        /* FORM */
+        .footer-section form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-section input,
+        .footer-section textarea {
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .footer-section textarea {
+            height: 70px;
+        }
+
+        /* BUTTON */
+        .footer-section button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .footer-section button:hover {
+            background: #13974a;
+        }
+
+        /* BOTTOM LINE */
+        .footer-bottom {
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgb(23, 21, 21);
+        }
+
+        .footer-bottom p {
+            color: white;
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo-container">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyrzB2YYEC_Z0WWrwoEpfD0Wksf97KNxakGg&s"
+                class="logo">
+            <div class="brand">Green Pulse</div>
+        </div>
+
+        <div class="nav-center">
+            <a href="index.html">Home</a>
+            <a href="adddevice.html">Add Device</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+        </div>
+
+        <div class="nav-right">
+            <a href="signup.html"><button>Signup</button></a>
+            <a href="login.html"><button>Login</button></a>
+        </div>
+
+    </div>
+    </div>
+
+    <div class="steps-section">
+        <h2>How it Works</h2>
+
+        <div class="steps">
+            <div class="step">1️⃣ Enter Device Id</div>
+            <div class="step">2️⃣ Add Location</div>
+            <div class="step">3️⃣ Register Device</div>
+            <div class="step">4️⃣ Monitor Dashboard</div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <h1 class="title">Add New Smart Device</h1>
+
+        <!-- DEVICE FORM (but styled like card) -->
+        <div class="device-card">
+
+            <div class="input-group">
+                <label>Device Id</label>
+                <input type="text" id="deviceId" placeholder="Enter device Id">
+            </div>
+
+            <div class="input-group">
+                <label>Device Location / Address</label>
+                <input type="text" id="address" placeholder="Enter address">
+            </div>
+
+            <button class="btn" onclick="registerDevice()">Register Device</button>
+
+        </div>
+
+        <div class="preview-section">
+            <h2>Device Preview</h2>
+
+            <div class="preview-card" id="previewCard">
+                <h3 id="deviceTitle">Device</h3>
+                <p id="deviceAddress">Location will appear here</p>
+            </div>
+        </div>
+
+        <!-- EXTRA CONTENT (page empty na lage) -->
+        <div class="info-section">
+
+            <div class="info-box">
+                <h3>📡 Smart Monitoring</h3>
+                <p>Track your waste bin status in real-time using IoT sensors.</p>
+            </div>
+
+            <div class="info-box">
+                <h3>⚡ Fast Alerts</h3>
+                <p>Get instant alerts when bins are full or need maintenance.</p>
+            </div>
+
+            <div class="info-box">
+                <h3>🌍 Eco Friendly</h3>
+                <p>Help build cleaner and smarter cities with automation.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="features-section">
+
+        <div class="feature-box">
+            <h3>📊 Live Data</h3>
+            <p>Monitor fill levels in real-time.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>🔔 Alerts</h3>
+            <p>Automatic notifications when bin is full.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>📍 Location Tracking</h3>
+            <p>Track exact bin location easily.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>⚙️ Smart Control</h3>
+            <p>Control device remotely.</p>
+        </div>
+
+    </div>
+
+    <footer>
+
+        <div class="footer-container">
+
+            <!-- LEFT: BRAND -->
+            <div class="footer-section" id="footer1">
+                <h2>Green Pulse</h2>
+                <p>Building smarter and cleaner cities with smart waste management solutions.</p>
+            </div>
+
+            <!-- CENTER: QUICK LINKS -->
+            <div class="footer-section" id="footer3">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="addDevice.html">Add Device</a>
+                <a href="#">Dashboard</a>
+                <a href="#">About</a>
+            </div>
+
+            <!-- RIGHT: CONTACT FORM -->
+            <div class="footer-section" id="footer3">
+                <h3>Contact Us</h3>
+
+                <form>
+                    <input type="text" placeholder="Your Name">
+                    <input type="email" placeholder="Your Email">
+                    <textarea placeholder="Message"></textarea>
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM BAR -->
+        <div class="footer-bottom">
+            <p>© 2026 Green Pulse | All Rights Reserved</p>
+        </div>
+
+    </footer>
+
+    <script>
+
+        function updatePreview(deviceId, address) {
+            document.getElementById("deviceTitle").innerText = "Dustbin Id: " + deviceId;
+            document.getElementById("deviceAddress").innerText = "📍 Location: " + address;
+        }
+
+        async function registerDevice() {
+
+            const deviceIdInput = document.getElementById("deviceId");
+            const addressInput = document.getElementById("address");
+
+            const deviceId = deviceIdInput.value.trim();
+            const address = addressInput.value.trim();
+
+            // 🔴 validation
+            if (!deviceId || !address) {
+                alert("⚠ Please fill all fields");
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:8080/api/binCrud/add-device-data/${deviceId}`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ address: address })
+                });
+
+                let result;
+
+                // 🔥 handle both JSON & text response
+                const contentType = response.headers.get("content-type");
+
+                if (contentType && contentType.includes("application/json")) {
+                    result = await response.json();
+                } else {
+                    result = await response.text();
+                }
+
+                // ✅ success
+                if (response.ok) {
+                    alert("✅ Device Linked Successfully");
+
+                    updatePreview(deviceId, address);
+
+                    deviceIdInput.value = "";
+                    addressInput.value = "";
+                }
+
+                // ❌ error (wrong deviceId etc.)
+                else {
+                    alert("❌ " + (result.message || result || "Device not found! Please connect sensor first"));
+                }
+
+            } catch (error) {
+                alert("🚫 Server Error: " + error.message);
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
